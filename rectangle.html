@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прямокутник — Геометричний калькулятор</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+        .results {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .result-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .nav a {
+            color: #4facfe;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>▭ Прямокутник</h1>
+        <p class="subtitle">Введіть сторони a та b для розрахунку параметрів</p>
+        
+        <div class="formula">
+            <strong>Формули:</strong><br>
+            S = ab | P = 2(a+b) | d = √(a²+b²)<br>
+            α = arctan(b/a) | β = arctan(a/b)
+        </div>
+
+        <div class="input-group">
+            <label for="sideA">a — Сторона:</label>
+            <input type="number" id="sideA" placeholder="Введіть сторону a" step="any" min="0">
+        </div>
+        <div class="input-group">
+            <label for="sideB">b — Сторона:</label>
+            <input type="number" id="sideB" placeholder="Введіть сторону b" step="any" min="0">
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-card">
+                <span class="result-label">S — Площа</span>
+                <span class="result-value" id="area">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">P — Периметр</span>
+                <span class="result-value" id="perimeter">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">d — Діагональ</span>
+                <span class="result-value" id="diagonal">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">α — Кут між діагоналями</span>
+                <span class="result-value" id="angleAlpha">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">β — Кут між діагоналями</span>
+                <span class="result-value" id="angleBeta">—</span>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="square.html">← Квадрат</a>
+            <a href="triangle.html">Трикутник →</a>
+        </div>
+    </div>
+
+    <script>
+        const sideA = document.getElementById('sideA');
+        const sideB = document.getElementById('sideB');
+        const areaEl = document.getElementById('area');
+        const perimeterEl = document.getElementById('perimeter');
+        const diagonalEl = document.getElementById('diagonal');
+        const angleAlphaEl = document.getElementById('angleAlpha');
+        const angleBetaEl = document.getElementById('angleBeta');
+
+        function calculate() {
+            const a = parseFloat(sideA.value);
+            const b = parseFloat(sideB.value);
+            
+            if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
+                [areaEl, perimeterEl, diagonalEl, angleAlphaEl, angleBetaEl].forEach(el => el.textContent = '—');
+                return;
+            }
+
+            const S = a * b;
+            const P = 2 * (a + b);
+            const d = Math.sqrt(a*a + b*b);
+            const alphaRad = Math.atan(b / a);
+            const betaRad = Math.atan(a / b);
+            const alphaDeg = alphaRad * (180 / Math.PI);
+            const betaDeg = betaRad * (180 / Math.PI);
+
+            areaEl.textContent = S.toFixed(4);
+            perimeterEl.textContent = P.toFixed(4);
+            diagonalEl.textContent = d.toFixed(4);
+            angleAlphaEl.textContent = alphaDeg.toFixed(2) + '°';
+            angleBetaEl.textContent = betaDeg.toFixed(2) + '°';
+        }
+
+        sideA.addEventListener('input', calculate);
+        sideB.addEventListener('input', calculate);
+    </script>
+</body>
+</html>

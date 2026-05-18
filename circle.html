@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Круг — Геометричний калькулятор</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .results {
+            display: grid;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .result-value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔵 Круг</h1>
+        <p class="subtitle">Введіть радіус для розрахунку параметрів</p>
+        
+        <div class="formula">
+            <strong>Формули:</strong><br>
+            S = πr² (площа)<br>
+            d = 2r (діаметр)<br>
+            O = 2πr (довжина дуги)
+        </div>
+
+        <div class="input-group">
+            <label for="radius">r — Радіус:</label>
+            <input type="number" id="radius" placeholder="Введіть радіус" step="any" min="0">
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-card">
+                <span class="result-label">S — Площа</span>
+                <span class="result-value" id="area">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">d — Діаметр</span>
+                <span class="result-value" id="diameter">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">O — Довжина дуги</span>
+                <span class="result-value" id="circumference">—</span>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="square.html">Квадрат →</a>
+        </div>
+    </div>
+
+    <script>
+        const radiusInput = document.getElementById('radius');
+        const areaEl = document.getElementById('area');
+        const diameterEl = document.getElementById('diameter');
+        const circumferenceEl = document.getElementById('circumference');
+
+        radiusInput.addEventListener('input', function() {
+            const r = parseFloat(this.value);
+            
+            if (isNaN(r) || r < 0) {
+                areaEl.textContent = '—';
+                diameterEl.textContent = '—';
+                circumferenceEl.textContent = '—';
+                return;
+            }
+
+            const S = Math.PI * r * r;
+            const d = 2 * r;
+            const O = 2 * Math.PI * r;
+
+            areaEl.textContent = S.toFixed(4);
+            diameterEl.textContent = d.toFixed(4);
+            circumferenceEl.textContent = O.toFixed(4);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трикутник — Геометричний калькулятор</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+            line-height: 1.6;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #43e97b;
+        }
+        .results {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #333;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .result-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        .nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .nav a {
+            color: #2ecc71;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>△ Трикутник</h1>
+        <p class="subtitle">Введіть сторони a, b, c для розрахунку параметрів</p>
+        
+        <div class="formula">
+            <strong>Формули (Герон):</strong><br>
+            p = (a+b+c)/2<br>
+            S = √[p(p-a)(p-b)(p-c)]<<br>
+            r = √[(p-a)(p-b)(p-c)/p]<br>
+            R = abc / [4√(p(p-a)(p-b)(p-c))]
+        </div>
+
+        <div class="input-group">
+            <label for="sideA">a — Сторона:</label>
+            <input type="number" id="sideA" placeholder="Введіть сторону a" step="any" min="0">
+        </div>
+        <div class="input-group">
+            <label for="sideB">b — Сторона:</label>
+            <input type="number" id="sideB" placeholder="Введіть сторону b" step="any" min="0">
+        </div>
+        <div class="input-group">
+            <label for="sideC">c — Сторона:</label>
+            <input type="number" id="sideC" placeholder="Введіть сторону c" step="any" min="0">
+        </div>
+
+        <div class="error" id="error">Такий трикутник не існує! (порушена нерівність трикутника)</div>
+
+        <div class="results" id="results">
+            <div class="result-card">
+                <span class="result-label">P — Периметр</span>
+                <span class="result-value" id="perimeter">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">p — Півпериметр</span>
+                <span class="result-value" id="semiperimeter">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">S — Площа</span>
+                <span class="result-value" id="area">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">r — Радіус вписаного</span>
+                <span class="result-value" id="inradius">—</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">R — Радіус описаного</span>
+                <span class="result-value" id="circumradius">—</span>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="rectangle.html">← Прямокутник</a>
+            <a href="circle.html">Круг →</a>
+        </div>
+    </div>
+
+    <script>
+        const sideA = document.getElementById('sideA');
+        const sideB = document.getElementById('sideB');
+        const sideC = document.getElementById('sideC');
+        const errorEl = document.getElementById('error');
+        
+        const perimeterEl = document.getElementById('perimeter');
+        const semiperimeterEl = document.getElementById('semiperimeter');
+        const areaEl = document.getElementById('area');
+        const inradiusEl = document.getElementById('inradius');
+        const circumradiusEl = document.getElementById('circumradius');
+
+        function calculate() {
+            const a = parseFloat(sideA.value);
+            const b = parseFloat(sideB.value);
+            const c = parseFloat(sideC.value);
+            
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+                [perimeterEl, semiperimeterEl, areaEl, inradiusEl, circumradiusEl].forEach(el => el.textContent = '—');
+                errorEl.style.display = 'none';
+                return;
+            }
+
+            // Перевірка нерівності трикутника
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                [perimeterEl, semiperimeterEl, areaEl, inradiusEl, circumradiusEl].forEach(el => el.textContent = '—');
+                errorEl.style.display = 'block';
+                return;
+            }
+            
+            errorEl.style.display = 'none';
+
+            const P = a + b + c;
+            const p = P / 2;
+            
+            // Формула Герона
+            const S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+            
+            // Радіус вписаного кола
+            const r = Math.sqrt(((p - a) * (p - b) * (p - c)) / p);
+            
+            // Радіус описаного кола
+            const R = (a * b * c) / (4 * S);
+
+            perimeterEl.textContent = P.toFixed(4);
+            semiperimeterEl.textContent = p.toFixed(4);
+            areaEl.textContent = S.toFixed(4);
+            inradiusEl.textContent = r.toFixed(4);
+            circumradiusEl.textContent = R.toFixed(4);
+        }
+
+        sideA.addEventListener('input', calculate);
+        sideB.addEventListener('input', calculate);
+        sideC.addEventListener('input', calculate);
+    </script>
+</body>
+</html>
